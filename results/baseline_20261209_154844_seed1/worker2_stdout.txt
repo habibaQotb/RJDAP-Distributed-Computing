@@ -1,0 +1,9 @@
+[worker] connecting to 127.0.0.1:9999
+[worker 2] joined hub 127.0.0.1:9999 (heartbeat 500 ms, task timeout 200 ms)
+[worker 2] hub silent for 5 s, exiting
+[worker 2] tasks_computed: 251
+[worker 2] results_sent: 251, retransmissions: 0
+[worker 2] duplicate_dispatches_ignored: 0
+[worker 2] unacked_results: 0
+[worker 2] mean_heartbeat_rtt_ms: 0.000
+[worker 2] busy_s: 3.391 of 8.547 s

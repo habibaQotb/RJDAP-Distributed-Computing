@@ -1,0 +1,14 @@
+[hub] listening on 0.0.0.0:9999, 1000 tasks, waiting for 4 worker(s)
+[hub] worker 1 joined from 127.0.0.1:56555
+[hub] worker 2 joined from 127.0.0.1:56556
+[hub] worker 3 joined from 127.0.0.1:56557
+[hub] worker 4 joined from 127.0.0.1:56558
+[hub] tasks done: 1000/1000
+[hub] total_completion_time: 3.484 s
+[hub] reassigned_task_count: 0
+[hub] duplicate_results_dropped: 0
+[hub] worker 1 worker_idle_time_ms: 80.2
+[hub] worker 2 worker_idle_time_ms: 47.2
+[hub] worker 3 worker_idle_time_ms: 15.2
+[hub] worker 4 worker_idle_time_ms: 125.2
+[hub] nonce results: [(226, 1127128)] (secret was 1127128)
