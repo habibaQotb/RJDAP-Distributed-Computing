@@ -7,30 +7,21 @@ PHASE 2 additions (search for "P2" in the comments):
   P2-2  suspect-worker handling: stop feeding a silent worker, avoid re-sending
         a timed-out task to the worker that just failed it
   P2-3  Worker_ID in the header is now validated against the sender address
-  P2-4  exactly-once audit (registered-once invariant) + extra metrics
+  P2-4  exactly-once audit (registered-once invariant and
+        results_received == tasks_done + duplicate_results_dropped) + extra metrics
   P2-5  --metrics-json / --tasks-csv machine-readable outputs
   P2-6  --linger: keep re-ACKing duplicates for a moment after the last result
+  P2-7  multi-target TASK_DISPATCH (--targets K) and payload fragmentation:
+        a payload larger than 496 bytes is split into FRAG datagrams, each
+        <= 512 bytes, and reassembled by the receiver (RFC 3.3)
+  P2-8  result verification: every reported nonce is re-hashed by the hub
 
-Scope:
-  Sec. 1  Introduction / constraints : UDP only, datagram <= 512 bytes,
-          network byte order, >= 4 workers, 1,000 tasks, static task
-          timeout of 200 ms, at-least-once execution + exactly-once
-          result registration.
-  Sec. 2  Architecture : message types, normal sequence, server
-          per-task FSM, worker liveness, stop-and-wait
-          scheduling.
-  Sec. 3  Message formats : 16-byte header '!BBHIBHIB', CRC32, payload
-          layouts, fragmentation rule.
-
-Phase 1 mapping: INIT = WORKER_JOIN, DATA = TASK_DISPATCH / TASK_RESULT /
-ACK_RESULT.
-
-Conventions the worker must share with the hub (not fixed by the draft):
+Conventions the worker must share with the hub:
   * digest = SHA-256( str(nonce).encode("ascii") )   (decimal ASCII)
   * range  = [range_start, range_end)                (end exclusive)
 
 Standard library only.
-    python3 hub.py --port 9999 --tasks 1000 --min-workers 4 --seed 1
+    python3 src/hub.py --port 9999 --tasks 1000 --min-workers 4 --seed 1 --targets 16
 """
 
 import argparse
@@ -69,8 +60,10 @@ F_ACK, F_FRAG, F_RETX = 0x01, 0x02, 0x04
 P_JOIN_REQ = struct.Struct("!BB")      # capability u8, reserved u8
 P_JOIN_ACK = struct.Struct("!HH")      # heartbeat_interval_ms u16, task_timeout_ms u16
 P_HEARTBEAT = struct.Struct("!BBI")    # state u8, inflight u8, ts_us u32
-P_DISPATCH = struct.Struct("!QQ32s")   # range_start u64, range_end u64, target_digest 32B
-P_RESULT = struct.Struct("!BQI")       # found u8, nonce u64, compute_us u32
+P_DISPATCH = struct.Struct("!QQ")     # range_start u64, range_end u64, then K x 32-byte
+DIGEST_LEN = 32                        # target digests; K = (Payload_Len - 16) / 32
+P_RESULT = struct.Struct("!BQI")       # found u8 (match count), nonce u64 (first match),
+P_NONCE = struct.Struct("!Q")          # compute_us u32, then (found - 1) extra nonces u64
 
 
 @dataclass
@@ -106,6 +99,25 @@ def unpack_msg(data: bytes) -> Optional[Msg]:
     if (zlib.crc32(zeroed + payload) & 0xFFFFFFFF) != crc:
         return None
     return Msg(vt & 0x0F, flags, wid, tid, att, payload)
+
+
+# P2-7 fragmentation (RFC 3.3): FRAG payload = frag_index u8, frag_total u8, data
+P_FRAG_DESC = struct.Struct("!BB")
+MAX_FRAG_DATA = MAX_PAYLOAD - P_FRAG_DESC.size   # 494 data bytes per fragment
+MAX_FRAGS = 32                                    # larger messages are refused
+FRAG_TIMEOUT = 2.0                                # s, incomplete buffers are dropped
+
+
+def split_payload(payload: bytes):
+    """Split a payload that does not fit in one datagram into FRAG payloads."""
+    chunks = [payload[i:i + MAX_FRAG_DATA] for i in range(0, len(payload), MAX_FRAG_DATA)]
+    if len(chunks) > MAX_FRAGS:
+        raise ValueError(f"payload needs {len(chunks)} fragments (max {MAX_FRAGS})")
+    return [P_FRAG_DESC.pack(i, len(chunks)) + c for i, c in enumerate(chunks)]
+
+
+def sha(n: int) -> bytes:
+    return hashlib.sha256(str(n).encode("ascii")).digest()
 
 
 # P2-1: RTT estimator gains (RFC 6298 values)
@@ -169,13 +181,21 @@ class Hub:
         self.workers_by_addr = {}
         self.workers_by_id = {}
         self.next_worker_id = 1
-        self.frags = {}                # reassembly buffers
+        self.frags = {}                # P2-7 reassembly buffers
+        self.fragments_sent = 0
+        self.fragments_received = 0
+        self.messages_reassembled = 0
+        self.frag_buffers_expired = 0
+        self.invalid_results_dropped = 0   # P2-8
 
         self.tasks = {}
         self.pending = deque()
         rng = random.Random(args.seed)
-        self.secret = rng.randrange(args.tasks * args.range_size)
-        self.target = hashlib.sha256(str(self.secret).encode("ascii")).digest()
+        # P2-7: K distinct secret nonces, one digest each; every dispatch carries all K
+        self.secrets = sorted(rng.sample(range(args.tasks * args.range_size), args.targets))
+        self.digests = [sha(n) for n in self.secrets]
+        self.digest_set = set(self.digests)
+        self.target_blob = b"".join(self.digests)
         for i in range(args.tasks):
             tid = i + 1                                  # Task_ID 0 is reserved
             self.tasks[tid] = Task(tid, i * args.range_size, (i + 1) * args.range_size)
@@ -209,9 +229,16 @@ class Hub:
                                worker_id, length])
 
     def send(self, addr, mtype, flags, worker_id, task_id, attempt, payload=b""):
-        data = pack_msg(mtype, flags, worker_id, task_id, attempt, payload)
-        self.sock.sendto(data, addr)
-        self._log("TX", mtype, task_id, attempt, worker_id, len(data))
+        if len(payload) <= MAX_PAYLOAD:
+            data = pack_msg(mtype, flags, worker_id, task_id, attempt, payload)
+            self.sock.sendto(data, addr)
+            self._log("TX", mtype, task_id, attempt, worker_id, len(data))
+            return
+        for part in split_payload(payload):              # P2-7: FRAG datagrams
+            data = pack_msg(mtype, flags | F_FRAG, worker_id, task_id, attempt, part)
+            self.sock.sendto(data, addr)
+            self.fragments_sent += 1
+            self._log("TX", mtype, task_id, attempt, worker_id, len(data))
 
     # ---- receive path -----------------------------------------------------
     def handle_datagram(self, data, addr, now):
@@ -221,7 +248,7 @@ class Hub:
         self._log("RX", msg.mtype, msg.task_id, msg.attempt, msg.worker_id, len(data))
 
         if msg.flags & F_FRAG:                            # fragmentation rule
-            msg = self.reassemble(msg)
+            msg = self.reassemble(msg, addr, now)
             if msg is None:
                 return
 
@@ -232,7 +259,34 @@ class Hub:
         elif msg.mtype == T_RESULT:
             self.on_result(addr, now, msg)
 
-    
+    def reassemble(self, msg: Msg, addr, now) -> Optional[Msg]:
+        """P2-7 (RFC 3.3): collect FRAG datagrams of one message, keyed by
+        (sender, MsgType, Task_ID, Attempt_Num). Returns the whole message once
+        every fragment is present, else None. Duplicated fragments overwrite
+        themselves; inconsistent ones discard the buffer."""
+        self.fragments_received += 1
+        if len(msg.payload) < P_FRAG_DESC.size:
+            return None
+        idx, total = P_FRAG_DESC.unpack_from(msg.payload)
+        if total < 2 or total > MAX_FRAGS or idx >= total:
+            return None
+        key = (addr, msg.mtype, msg.task_id, msg.attempt)
+        buf = self.frags.get(key)
+        if buf is None or buf["total"] != total:
+            buf = self.frags[key] = {"total": total, "parts": {}, "t": now}
+        buf["parts"][idx] = msg.payload[P_FRAG_DESC.size:]
+        if len(buf["parts"]) < total:
+            return None
+        del self.frags[key]
+        self.messages_reassembled += 1
+        full = b"".join(buf["parts"][i] for i in range(total))
+        return Msg(msg.mtype, msg.flags & ~F_FRAG, msg.worker_id,
+                   msg.task_id, msg.attempt, full)
+
+    def expire_frags(self, now):
+        for key in [k for k, b in self.frags.items() if now - b["t"] > FRAG_TIMEOUT]:
+            del self.frags[key]
+            self.frag_buffers_expired += 1
 
     def touch(self, w: Worker, now):
         w.last_seen = now
@@ -284,15 +338,26 @@ class Hub:
         """2.4: DISPATCHED --valid TASK_RESULT--> DONE; DONE --any result--> DONE."""
         w = self.workers_by_addr.get(addr)
         task = self.tasks.get(msg.task_id)
-        if w is None or task is None or len(msg.payload) != P_RESULT.size:
+        if w is None or task is None or len(msg.payload) < P_RESULT.size:
             return
         if msg.worker_id != w.worker_id:                 # P2-3
             self.bad_worker_id_dropped += 1
             return
+        found, nonce, compute_us = P_RESULT.unpack_from(msg.payload)
+        extra = max(0, found - 1)
+        if len(msg.payload) != P_RESULT.size + extra * P_NONCE.size:
+            return
+        nonces = ([nonce] if found else []) + [
+            P_NONCE.unpack_from(msg.payload, P_RESULT.size + i * P_NONCE.size)[0]
+            for i in range(extra)]
+        # P2-8: a reported nonce must lie in the task's range and hash to a target
+        if any(not (task.range_start <= n < task.range_end) or sha(n) not in self.digest_set
+               for n in nonces):
+            self.invalid_results_dropped += 1
+            return
         self.touch(w, now)
         self.results_received += 1
         w.consec_timeouts = 0
-        found, nonce, compute_us = P_RESULT.unpack(msg.payload)
 
         def ack():
             self.send(addr, T_ACK_RESULT, 0, w.worker_id, msg.task_id, msg.attempt)
@@ -321,8 +386,8 @@ class Hub:
         self.done_count += 1
         self.t_last_done = now
         w.tasks_done += 1
-        if found:
-            self.found_results.append((task.task_id, nonce))
+        for n in nonces:
+            self.found_results.append((task.task_id, n))
         if owner is not None and owner.current == task.task_id:
             owner.current = None
         if w.current == task.task_id:
@@ -344,6 +409,7 @@ class Hub:
                   f"worker {worker.worker_id}), attempt {task.attempt}")
 
     def check_timers(self, now):
+        self.expire_frags(now)                                         # P2-7
         for w in self.workers_by_id.values():
             if w.alive and now - w.last_seen > self.dead_after:
                 w.alive = False
@@ -403,7 +469,7 @@ class Hub:
             w.current = task.task_id
             if self.t_first_dispatch is None:
                 self.t_first_dispatch = now
-            payload = P_DISPATCH.pack(task.range_start, task.range_end, self.target)
+            payload = P_DISPATCH.pack(task.range_start, task.range_end) + self.target_blob
             flags = F_RETX if task.attempt > 1 else 0
             self.send(w.addr, T_DISPATCH, flags, w.worker_id, task.task_id,
                       task.attempt, payload)
@@ -455,11 +521,13 @@ class Hub:
         print(f"[hub] duplicate_results_dropped: {self.duplicate_results_dropped}")
         for w in self.workers_by_id.values():
             print(f"[hub] worker {w.worker_id} worker_idle_time_ms: {w.idle_ms:.1f}")
-        print(f"[hub] nonce results: {self.found_results} (secret was {self.secret})")
+        print(f"[hub] nonces found: {len(self.found_results)}/{len(self.secrets)}")
         m = self.metrics()
         for k in ("results_received", "reassigned_to_other_worker", "timeouts_total",
-                  "exactly_once_violations", "nonce_correct", "bad_worker_id_dropped",
-                  "karn_samples_skipped", "workers_declared_dead"):
+                  "exactly_once_violations", "invariant_ok", "nonce_correct",
+                  "bad_worker_id_dropped", "invalid_results_dropped", "karn_samples_skipped",
+                  "dispatch_payload_bytes", "fragments_sent", "frag_buffers_expired",
+                  "workers_declared_dead"):
             print(f"[hub] {k}: {m[k]}")
         if self.args.metrics_json:
             with open(self.args.metrics_json, "w") as f:
@@ -482,7 +550,12 @@ class Hub:
                  if self.t_first_dispatch and self.t_last_done else 0.0)
         finished = self.done_count == len(self.tasks)
         violations = sum(1 for t in self.tasks.values() if t.registered != 1)
-        secret_task = self.secret // self.args.range_size + 1
+        # P2-4 RFC 5.3 invariant: every valid result was either registered or dropped
+        invariant_ok = (self.results_received ==
+                        self.done_count + self.duplicate_results_dropped)
+        if not invariant_ok:
+            violations += 1
+        expected = sorted((n // self.args.range_size + 1, n) for n in self.secrets)
         return {
             "tasks_total": len(self.tasks),
             "tasks_done": self.done_count,
@@ -497,8 +570,16 @@ class Hub:
             "tasks_done_per_worker": {str(w.worker_id): w.tasks_done
                                       for w in self.workers_by_id.values()},
             "exactly_once_violations": violations if finished else -1,
-            "nonce_correct": finished and self.found_results == [(secret_task, self.secret)],
+            "invariant_ok": invariant_ok,
+            "nonce_correct": finished and sorted(self.found_results) == expected,
+            "targets": len(self.secrets),
+            "dispatch_payload_bytes": P_DISPATCH.size + len(self.target_blob),
+            "fragments_sent": self.fragments_sent,
+            "fragments_received": self.fragments_received,
+            "messages_reassembled": self.messages_reassembled,
+            "frag_buffers_expired": self.frag_buffers_expired,
             "bad_worker_id_dropped": self.bad_worker_id_dropped,
+            "invalid_results_dropped": self.invalid_results_dropped,
             "karn_samples_skipped": self.karn_skipped,
             "workers_declared_dead": self.workers_declared_dead,
             "final_srtt_ms": {str(w.worker_id): (round(w.srtt * 1000, 3) if w.srtt else None)
@@ -507,7 +588,7 @@ class Hub:
 
 
 def parse_args():
-    p = argparse.ArgumentParser(description="RJDAP-1 Command Hub (sections 1-3)")
+    p = argparse.ArgumentParser(description="RJDAP-1 Command Hub (Phase 2)")
     p.add_argument("--host", default="0.0.0.0")
     p.add_argument("--port", type=int, default=9999)
     p.add_argument("--tasks", type=int, default=1000)
@@ -515,6 +596,9 @@ def parse_args():
     p.add_argument("--min-workers", type=int, default=4,
                    help="workers required before the first dispatch")
     p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--targets", type=int, default=1,
+                   help="P2-7: target digests per TASK_DISPATCH; above 15 the "
+                        "dispatch exceeds 496 bytes and is fragmented")
     p.add_argument("--heartbeat-ms", type=int, default=500)
     p.add_argument("--task-timeout-ms", type=int, default=200,
                    help="RTO_min: floor of the adaptive task timeout (P2-1)")
@@ -529,7 +613,10 @@ def parse_args():
     p.add_argument("--log", default="hub_packets.csv",
                    help="per-packet CSV log ('' to disable)")
     p.add_argument("-v", "--verbose", action="store_true")
-    return p.parse_args()
+    a = p.parse_args()
+    if not 1 <= a.targets <= min(255, a.tasks * a.range_size):
+        p.error("--targets must be between 1 and 255")
+    return a
 
 
 if __name__ == "__main__":
