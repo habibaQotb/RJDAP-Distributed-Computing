@@ -256,7 +256,7 @@ def write_outputs(scen_dir, name, rows):
     for c in cols:
         vals = [r[c] for r in rows]
         if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals) \
-                and c not in ("run", "seed"):
+                and c not in ("run", "seed", "crashed_worker_id"):
             stats.append({"metric": c, "min": min(vals),
                           "median": round(statistics.median(vals), 3), "max": max(vals),
                           "runs": len(vals)})
