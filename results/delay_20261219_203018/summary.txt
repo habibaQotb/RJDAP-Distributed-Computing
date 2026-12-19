@@ -1,0 +1,45 @@
+================================================================
+SCENARIO: delay   (5 runs)
+================================================================
+run 1 (seed 1): PASS  time=41.308s  reassigned=0  dup_dropped=17
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] no worker crashed (all exit codes 0)
+    [PASS] no infinite retransmission (max_tx_per_result < cap, none abandoned)
+run 2 (seed 2): PASS  time=41.240s  reassigned=0  dup_dropped=15
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] no worker crashed (all exit codes 0)
+    [PASS] no infinite retransmission (max_tx_per_result < cap, none abandoned)
+run 3 (seed 3): PASS  time=41.361s  reassigned=0  dup_dropped=15
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] no worker crashed (all exit codes 0)
+    [PASS] no infinite retransmission (max_tx_per_result < cap, none abandoned)
+run 4 (seed 4): PASS  time=41.155s  reassigned=0  dup_dropped=27
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] no worker crashed (all exit codes 0)
+    [PASS] no infinite retransmission (max_tx_per_result < cap, none abandoned)
+run 5 (seed 5): PASS  time=41.312s  reassigned=0  dup_dropped=33
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] no worker crashed (all exit codes 0)
+    [PASS] no infinite retransmission (max_tx_per_result < cap, none abandoned)
+----------------------------------------------------------------
+metric                                  min     median        max
+tasks_done                             1000       1000       1000
+total_completion_time             41.154559     41.308  41.361499
+reassigned_task_count                     0          0          0
+reassigned_to_other_worker                0          0          0
+duplicate_results_dropped                15         17         33
+worker_idle_time_ms_mean          37755.901  37812.955  37887.474
+worker_idle_time_ms_max           37808.613  37842.953    37954.5
+timeouts_total                            0          0          0
+results_received                       1015       1017       1033
+exactly_once_violations                   0          0          0
+tasks_computed_total                   1000       1000       1000
+result_retransmissions                   15         17         33
+duplicate_dispatches_ignored              0          0          0
+max_tx_per_result                         2          2          2
+results_abandoned                         0          0          0
+fragments_sent                         2000       2000       2000
+frag_buffers_expired                      0          0          0
+karn_samples_skipped                      0          0          0
+----------------------------------------------------------------
+SCENARIO delay: PASS

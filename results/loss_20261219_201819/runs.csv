@@ -1,0 +1,6 @@
+scenario,run,seed,tasks_done,total_completion_time,reassigned_task_count,reassigned_to_other_worker,duplicate_results_dropped,worker_idle_time_ms_mean,worker_idle_time_ms_max,timeouts_total,results_received,exactly_once_violations,invariant_ok,nonce_correct,tasks_computed_total,result_retransmissions,duplicate_dispatches_ignored,max_tx_per_result,results_abandoned,fragments_sent,frag_buffers_expired,karn_samples_skipped,crashed_worker_id,workers_declared_dead,hub_timed_out,pass
+loss,1,1,1000,20.511145,218,216,110,17590.45,17873.871,218,1110,0,True,True,1007,216,0,5,0,2436,199,251,,,False,True
+loss,2,2,1000,21.931859,247,247,132,19311.744,19836.057,247,1132,0,True,True,1009,255,0,6,0,2494,225,267,,,False,True
+loss,3,3,1000,27.295669,269,269,111,23479.936,25218.174,269,1111,0,True,True,1006,228,0,6,0,2538,248,291,,,False,True
+loss,4,4,1000,24.199407,234,232,113,19798.986,21290.278,234,1113,0,True,True,1007,244,0,4,0,2466,214,270,,2 3,False,True
+loss,5,5,1000,26.875112,267,267,97,24291.873,24579.641,267,1097,0,True,True,1001,200,0,4,0,2534,254,284,,1,False,True

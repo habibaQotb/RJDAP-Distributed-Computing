@@ -1,0 +1,40 @@
+================================================================
+SCENARIO: loss   (5 runs)
+================================================================
+run 1 (seed 1): PASS  time=21.347s  reassigned=238  dup_dropped=105
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] duplicate suppression triggered (duplicate_results_dropped > 0)
+run 2 (seed 2): PASS  time=22.279s  reassigned=234  dup_dropped=102
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] duplicate suppression triggered (duplicate_results_dropped > 0)
+run 3 (seed 3): PASS  time=21.944s  reassigned=236  dup_dropped=114
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] duplicate suppression triggered (duplicate_results_dropped > 0)
+run 4 (seed 4): PASS  time=25.658s  reassigned=263  dup_dropped=116
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] duplicate suppression triggered (duplicate_results_dropped > 0)
+run 5 (seed 5): PASS  time=23.929s  reassigned=231  dup_dropped=99
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] duplicate suppression triggered (duplicate_results_dropped > 0)
+----------------------------------------------------------------
+metric                                  min     median        max
+tasks_done                             1000       1000       1000
+total_completion_time             21.347402     22.279   25.65768
+reassigned_task_count                   231        236        263
+reassigned_to_other_worker              228        232        263
+duplicate_results_dropped                99        105        116
+worker_idle_time_ms_mean          18395.762  19268.546  22120.482
+worker_idle_time_ms_max            19416.39  20056.737  23555.586
+timeouts_total                          231        236        263
+results_received                       1099       1105       1116
+exactly_once_violations                   0          0          0
+tasks_computed_total                   1002       1006       1010
+result_retransmissions                  212        223        237
+duplicate_dispatches_ignored              0          0          0
+max_tx_per_result                         4          4          6
+results_abandoned                         0          0          0
+fragments_sent                         2458       2468       2526
+frag_buffers_expired                    210        216        246
+karn_samples_skipped                    255        263        296
+----------------------------------------------------------------
+SCENARIO loss: PASS

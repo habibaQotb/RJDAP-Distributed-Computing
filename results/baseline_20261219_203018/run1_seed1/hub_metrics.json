@@ -1,0 +1,41 @@
+{
+  "tasks_total": 1000,
+  "tasks_done": 1000,
+  "total_completion_time": 1.901511,
+  "reassigned_task_count": 0,
+  "duplicate_results_dropped": 0,
+  "worker_idle_time_ms": {
+    "1": 94.424,
+    "2": 94.559,
+    "3": 101.942,
+    "4": 98.983
+  },
+  "results_received": 1000,
+  "reassigned_to_other_worker": 0,
+  "timeouts_total": 0,
+  "tasks_done_per_worker": {
+    "1": 251,
+    "2": 248,
+    "3": 248,
+    "4": 253
+  },
+  "exactly_once_violations": 0,
+  "invariant_ok": true,
+  "nonce_correct": true,
+  "targets": 16,
+  "dispatch_payload_bytes": 528,
+  "fragments_sent": 2000,
+  "fragments_received": 0,
+  "messages_reassembled": 0,
+  "frag_buffers_expired": 0,
+  "bad_worker_id_dropped": 0,
+  "invalid_results_dropped": 0,
+  "karn_samples_skipped": 0,
+  "workers_declared_dead": [],
+  "final_srtt_ms": {
+    "1": 7.006,
+    "2": 7.188,
+    "3": 7.147,
+    "4": 7.132
+  }
+}

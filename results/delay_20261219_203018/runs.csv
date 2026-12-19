@@ -1,0 +1,6 @@
+scenario,run,seed,tasks_done,total_completion_time,reassigned_task_count,reassigned_to_other_worker,duplicate_results_dropped,worker_idle_time_ms_mean,worker_idle_time_ms_max,timeouts_total,results_received,exactly_once_violations,invariant_ok,nonce_correct,tasks_computed_total,result_retransmissions,duplicate_dispatches_ignored,max_tx_per_result,results_abandoned,fragments_sent,frag_buffers_expired,karn_samples_skipped,crashed_worker_id,workers_declared_dead,hub_timed_out,pass
+delay,1,1,1000,41.307699,0,0,17,37865.256,37900.178,0,1017,0,True,True,1000,17,0,2,0,2000,0,0,,,False,True
+delay,2,2,1000,41.240074,0,0,15,37887.474,37954.5,0,1015,0,True,True,1000,15,0,2,0,2000,0,0,,,False,True
+delay,3,3,1000,41.361499,0,0,15,37755.901,37808.613,0,1015,0,True,True,1000,15,0,2,0,2000,0,0,,,False,True
+delay,4,4,1000,41.154559,0,0,27,37812.955,37842.953,0,1027,0,True,True,1000,27,0,2,0,2000,0,0,,,False,True
+delay,5,5,1000,41.311908,0,0,33,37786.302,37814.021,0,1033,0,True,True,1000,33,0,2,0,2000,0,0,,,False,True

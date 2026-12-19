@@ -1,0 +1,27 @@
+[hub] listening on 127.0.0.1:9999, 1000 tasks, waiting for 4 worker(s)
+[hub] worker 1 joined from 127.0.0.1:48010
+[hub] worker 2 joined from 127.0.0.1:36709
+[hub] worker 3 joined from 127.0.0.1:58276
+[hub] worker 4 joined from 127.0.0.1:60757
+[hub] tasks done: 1000/1000
+[hub] total_completion_time: 40.850 s
+[hub] reassigned_task_count: 0
+[hub] duplicate_results_dropped: 23
+[hub] worker 1 worker_idle_time_ms: 37879.2
+[hub] worker 2 worker_idle_time_ms: 37822.3
+[hub] worker 3 worker_idle_time_ms: 37853.1
+[hub] worker 4 worker_idle_time_ms: 37848.9
+[hub] nonces found: 16/16
+[hub] results_received: 1023
+[hub] reassigned_to_other_worker: 0
+[hub] timeouts_total: 0
+[hub] exactly_once_violations: 0
+[hub] invariant_ok: True
+[hub] nonce_correct: True
+[hub] bad_worker_id_dropped: 0
+[hub] invalid_results_dropped: 0
+[hub] karn_samples_skipped: 0
+[hub] dispatch_payload_bytes: 528
+[hub] fragments_sent: 2000
+[hub] frag_buffers_expired: 0
+[hub] workers_declared_dead: []

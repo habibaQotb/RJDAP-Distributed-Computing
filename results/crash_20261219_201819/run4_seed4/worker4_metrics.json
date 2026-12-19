@@ -1,0 +1,17 @@
+{
+  "worker_id": 4,
+  "tasks_computed": 320,
+  "results_sent": 320,
+  "retransmissions": 0,
+  "duplicate_dispatches_ignored": 0,
+  "unacked_results": 0,
+  "results_abandoned": 0,
+  "max_tx_per_result": 1,
+  "fragments_received": 640,
+  "messages_reassembled": 320,
+  "frag_buffers_expired": 0,
+  "mean_heartbeat_rtt_ms": 0.477,
+  "final_rto_ms": 100.0,
+  "busy_s": 1.958739,
+  "worker_idle_time_ms": 155.444
+}

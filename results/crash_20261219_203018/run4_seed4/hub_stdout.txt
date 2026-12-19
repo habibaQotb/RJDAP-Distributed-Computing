@@ -1,0 +1,30 @@
+[hub] listening on 127.0.0.1:9999, 1000 tasks, waiting for 4 worker(s)
+[hub] worker 1 joined from 127.0.0.1:45152
+[hub] worker 2 joined from 127.0.0.1:58611
+[hub] worker 3 joined from 127.0.0.1:41648
+[hub] worker 4 joined from 127.0.0.1:45164
+[hub] task 76 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 133 -> PENDING (timeout, worker 2), attempt 2
+[hub] worker 2 marked DEAD
+[hub] tasks done: 1000/1000
+[hub] total_completion_time: 2.515 s
+[hub] reassigned_task_count: 2
+[hub] duplicate_results_dropped: 0
+[hub] worker 1 worker_idle_time_ms: 125.5
+[hub] worker 2 worker_idle_time_ms: 8.5
+[hub] worker 3 worker_idle_time_ms: 121.5
+[hub] worker 4 worker_idle_time_ms: 137.7
+[hub] nonces found: 16/16
+[hub] results_received: 1000
+[hub] reassigned_to_other_worker: 2
+[hub] timeouts_total: 2
+[hub] exactly_once_violations: 0
+[hub] invariant_ok: True
+[hub] nonce_correct: True
+[hub] bad_worker_id_dropped: 0
+[hub] invalid_results_dropped: 0
+[hub] karn_samples_skipped: 2
+[hub] dispatch_payload_bytes: 528
+[hub] fragments_sent: 2004
+[hub] frag_buffers_expired: 0
+[hub] workers_declared_dead: [2]

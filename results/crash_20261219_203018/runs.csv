@@ -1,0 +1,6 @@
+scenario,run,seed,tasks_done,total_completion_time,reassigned_task_count,reassigned_to_other_worker,duplicate_results_dropped,worker_idle_time_ms_mean,worker_idle_time_ms_max,timeouts_total,results_received,exactly_once_violations,invariant_ok,nonce_correct,tasks_computed_total,result_retransmissions,duplicate_dispatches_ignored,max_tx_per_result,results_abandoned,fragments_sent,frag_buffers_expired,karn_samples_skipped,crashed_worker_id,workers_declared_dead,hub_timed_out,pass
+crash,1,1,1000,2.415526,2,2,0,222.356,233.591,2,1000,0,True,True,981,0,0,1,0,2004,0,2,3,3,False,True
+crash,2,2,1000,2.353395,2,2,0,128.603,131.732,2,1000,0,True,True,981,0,0,1,0,2004,0,2,1,1,False,True
+crash,3,3,1000,2.308105,2,2,0,129.231,140.005,2,1000,0,True,True,981,0,0,1,0,2004,0,2,2,2,False,True
+crash,4,4,1000,2.51489,2,2,0,153.182,162.196,2,1000,0,True,True,981,0,0,1,0,2004,0,2,2,2,False,True
+crash,5,5,1000,2.425498,2,2,0,128.071,130.324,2,1000,0,True,True,981,0,0,1,0,2004,0,2,2,2,False,True

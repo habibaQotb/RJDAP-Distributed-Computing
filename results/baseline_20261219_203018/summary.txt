@@ -1,0 +1,50 @@
+================================================================
+SCENARIO: baseline   (5 runs)
+================================================================
+run 1 (seed 1): PASS  time=1.902s  reassigned=0  dup_dropped=0
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] zero duplicate executions (tasks_computed_total == tasks)
+    [PASS] zero reassignments
+    [PASS] zero duplicate results
+run 2 (seed 2): PASS  time=1.833s  reassigned=0  dup_dropped=0
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] zero duplicate executions (tasks_computed_total == tasks)
+    [PASS] zero reassignments
+    [PASS] zero duplicate results
+run 3 (seed 3): PASS  time=1.618s  reassigned=0  dup_dropped=0
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] zero duplicate executions (tasks_computed_total == tasks)
+    [PASS] zero reassignments
+    [PASS] zero duplicate results
+run 4 (seed 4): PASS  time=1.998s  reassigned=0  dup_dropped=0
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] zero duplicate executions (tasks_computed_total == tasks)
+    [PASS] zero reassignments
+    [PASS] zero duplicate results
+run 5 (seed 5): PASS  time=2.023s  reassigned=0  dup_dropped=0
+    [PASS] all tasks completed, exactly-once audit clean
+    [PASS] zero duplicate executions (tasks_computed_total == tasks)
+    [PASS] zero reassignments
+    [PASS] zero duplicate results
+----------------------------------------------------------------
+metric                                  min     median        max
+tasks_done                             1000       1000       1000
+total_completion_time              1.617898      1.902   2.022676
+reassigned_task_count                     0          0          0
+reassigned_to_other_worker                0          0          0
+duplicate_results_dropped                 0          0          0
+worker_idle_time_ms_mean             88.611    105.347    117.527
+worker_idle_time_ms_max              89.686    114.143    124.535
+timeouts_total                            0          0          0
+results_received                       1000       1000       1000
+exactly_once_violations                   0          0          0
+tasks_computed_total                   1000       1000       1000
+result_retransmissions                    0          0          0
+duplicate_dispatches_ignored              0          0          0
+max_tx_per_result                         1          1          1
+results_abandoned                         0          0          0
+fragments_sent                         2000       2000       2000
+frag_buffers_expired                      0          0          0
+karn_samples_skipped                      0          0          0
+----------------------------------------------------------------
+SCENARIO baseline: PASS

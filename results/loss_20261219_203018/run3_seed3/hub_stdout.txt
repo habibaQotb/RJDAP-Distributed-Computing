@@ -1,0 +1,264 @@
+[hub] listening on 127.0.0.1:9999, 1000 tasks, waiting for 4 worker(s)
+[hub] worker 1 joined from 127.0.0.1:34431
+[hub] worker 2 joined from 127.0.0.1:51158
+[hub] worker 3 joined from 127.0.0.1:35905
+[hub] worker 3 marked DEAD
+[hub] worker 4 joined from 127.0.0.1:59262
+[hub] task 4 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 11 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 13 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 20 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 28 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 35 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 38 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 60 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 65 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 66 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 77 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 80 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 81 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 65 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 88 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 93 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 95 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 103 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 106 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 109 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 112 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 103 -> PENDING (timeout, worker 1), attempt 3
+[hub] task 96 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 106 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 123 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 129 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 131 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 135 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 137 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 138 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 129 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 131 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 153 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 156 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 157 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 161 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 171 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 172 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 175 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 178 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 185 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 188 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 171 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 192 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 194 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 195 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 198 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 206 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 209 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 211 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 213 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 215 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 212 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 219 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 221 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 224 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 215 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 228 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 219 -> PENDING (timeout, worker 1), attempt 3
+[hub] task 234 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 238 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 244 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 249 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 253 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 254 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 256 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 265 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 268 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 244 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 279 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 284 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 244 -> PENDING (timeout, worker 4), attempt 4
+[hub] task 288 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 244 -> PENDING (timeout, worker 2), attempt 5
+[hub] task 288 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 296 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 279 -> PENDING (timeout, worker 1), attempt 3
+[hub] task 298 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 302 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 244 -> PENDING (timeout, worker 4), attempt 6
+[hub] task 315 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 302 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 324 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 334 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 337 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 342 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 350 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 324 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 351 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 358 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 369 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 388 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 394 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 397 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 388 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 405 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 409 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 399 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 413 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 420 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 421 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 427 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 433 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 447 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 455 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 457 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 447 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 463 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 464 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 459 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 475 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 465 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 479 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 481 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 484 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 500 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 504 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 510 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 510 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 524 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 529 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 530 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 534 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 535 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 537 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 545 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 535 -> PENDING (timeout, worker 1), attempt 3
+[hub] task 548 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 535 -> PENDING (timeout, worker 3), attempt 4
+[hub] task 555 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 537 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 554 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 562 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 565 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 555 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 573 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 571 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 574 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 577 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 580 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 571 -> PENDING (timeout, worker 1), attempt 3
+[hub] task 555 -> PENDING (timeout, worker 2), attempt 4
+[hub] task 581 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 577 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 589 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 591 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 594 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 595 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 589 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 588 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 595 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 588 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 610 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 626 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 633 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 643 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 653 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 671 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 677 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 687 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 694 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 703 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 713 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 717 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 718 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 715 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 721 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 718 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 724 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 730 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 731 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 734 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 739 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 742 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 735 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 743 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 744 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 746 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 730 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 757 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 757 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 765 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 769 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 774 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 777 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 784 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 791 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 799 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 803 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 804 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 825 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 832 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 834 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 803 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 838 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 848 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 825 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 853 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 859 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 860 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 863 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 864 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 825 -> PENDING (timeout, worker 1), attempt 4
+[hub] task 870 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 864 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 873 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 883 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 892 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 825 -> PENDING (timeout, worker 2), attempt 5
+[hub] task 898 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 901 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 903 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 922 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 925 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 927 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 901 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 925 -> PENDING (timeout, worker 2), attempt 3
+[hub] task 930 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 932 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 934 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 943 -> PENDING (timeout, worker 1), attempt 2
+[hub] task 932 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 944 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 934 -> PENDING (timeout, worker 1), attempt 3
+[hub] task 943 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 930 -> PENDING (timeout, worker 3), attempt 3
+[hub] task 945 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 955 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 962 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 964 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 955 -> PENDING (timeout, worker 1), attempt 3
+[hub] task 964 -> PENDING (timeout, worker 4), attempt 3
+[hub] task 984 -> PENDING (timeout, worker 2), attempt 2
+[hub] task 992 -> PENDING (timeout, worker 3), attempt 2
+[hub] task 996 -> PENDING (timeout, worker 4), attempt 2
+[hub] task 982 -> PENDING (timeout, worker 1), attempt 2
+[hub] tasks done: 1000/1000
+[hub] total_completion_time: 21.944 s
+[hub] reassigned_task_count: 236
+[hub] duplicate_results_dropped: 114
+[hub] worker 1 worker_idle_time_ms: 1479.4
+[hub] worker 2 worker_idle_time_ms: 2787.3
+[hub] worker 3 worker_idle_time_ms: 3545.9
+[hub] worker 4 worker_idle_time_ms: 2088.3
+[hub] nonces found: 16/16
+[hub] results_received: 1114
+[hub] reassigned_to_other_worker: 232
+[hub] timeouts_total: 236
+[hub] exactly_once_violations: 0
+[hub] invariant_ok: True
+[hub] nonce_correct: True
+[hub] bad_worker_id_dropped: 0
+[hub] invalid_results_dropped: 0
+[hub] karn_samples_skipped: 263
+[hub] dispatch_payload_bytes: 528
+[hub] fragments_sent: 2468
+[hub] frag_buffers_expired: 0
+[hub] workers_declared_dead: [3]
