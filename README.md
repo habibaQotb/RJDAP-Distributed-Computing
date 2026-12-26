@@ -1,6 +1,6 @@
 # RJDAP-1: Reliable Job Dispatch & Aggregation Protocol
 
-CSE361 Computer Networks, Fall 2026, Project 2 (Phase 2).
+CSE361 Computer Networks, Fall 2026, Project 2.
 
 RJDAP-1 is our own protocol on top of UDP. A **Command Hub** (server) splits a big
 search job into 1,000 small tasks and hands them out to **4 workers**. Each task says:
