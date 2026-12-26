@@ -11,9 +11,11 @@ every result is counted **exactly once**.
 
 Team: Habiba Ahmed Kotb, Amira Botros Enaam, Mennatallah Emad, Salma Ahmed Belal, Sarah Ayman Anwar
 
-## Demo video
+## Links
 
-VIDEO LINK: [Demo](https://drive.google.com/drive/folders/1Ctmeqk0r5Of3c9qPj5BZFS0b8EUGqhJV)
+- DEMO VIDEO: [Demo](https://drive.google.com/drive/folders/1Ctmeqk0r5Of3c9qPj5BZFS0b8EUGqhJV)
+
+- REPO LINK: [Repo](https://github.com/habibaQotb/RJDAP-Distributed-Computing)
 
 ## What is in the repository
 

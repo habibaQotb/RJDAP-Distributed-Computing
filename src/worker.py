@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
 """
-RJDAP-1 Compute Node (worker) - Phase 2.
-
-PHASE 2 additions (search for "P2" in the comments):
-  P2-1  adaptive result-retransmission timeout from heartbeat RTT samples,
-        seeded by the WORKER_JOIN round trip (Karn-safe: only an un-retried JOIN)
-  P2-2  hard cap on total retransmissions per result (result abandoned, hub reassigns)
-  P2-3  worker-side worker_idle_time_ms (time between finishing one task and starting the next)
-  P2-4  --crash-during N: hard-exit while the N-th task is being executed (Worker Crash test)
-  P2-5  --metrics-json, max_tx_per_result; stdout is flushed before a simulated crash
-  P2-7  multi-target TASK_DISPATCH (K digests) and FRAG reassembly with expiry (RFC 3.3)
 
 Mirrors the Command Hub (src/hub.py):
   * 16-byte header '!BBHIBHIB', CRC32 over header (CRC field zeroed) + payload
